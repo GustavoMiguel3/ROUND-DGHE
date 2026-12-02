@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Round Diário · DGHE São José dos Campos</title>
+  <style>
+/* ===== Round Diário DGHE — estilos =====
+   Seções: 1 Variáveis · 2 Base · 3 Cabeçalho · 4 Navegação · 5 Indicadores (KPIs) · 6 Seções e cartões
+           7 Tabelas · 8 Etiquetas · 9 Campos editáveis · 10 Capacidade · 11 Alertas · 12 Controles · 13 Avisos · 14 Responsivo */
+
+/* 1. Variáveis */
+:root {
+  --navy: #0b3a55; --navy2: #12506f; --bg: #f1f4f6; --card: #fff; --line: #dfe5e9;
+  --txt: #1d2b34; --mut: #6b7c87; --teal: #1f7a8c; --teal2: #86bdd0;
+  --red: #b3261e; --redbg: #fbe7e5; --org: #c77d00; --orgbg: #fff1d6; --grn: #2e8b57; --grnbg: #e3f3ea;
+}
+
+/* 2. Base */
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--txt);
+       font: 14px/1.45 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+main { max-width: 1200px; margin: 0 auto; padding: 22px 20px 90px; }
+svg text { font: 11px "Segoe UI", sans-serif; fill: var(--mut); }
+.lede { margin: 0 0 10px; color: #33444f; }
+.foot { margin-top: 30px; color: var(--mut); font-size: 12px; }
+.und { display: block; font-size: 11px; color: var(--mut); font-weight: 400; }
+
+/* 3. Cabeçalho */
+header { background: linear-gradient(135deg, var(--navy), var(--navy2)); color: #fff; padding: 22px 28px 18px; }
+.top { display: flex; gap: 20px; justify-content: space-between; flex-wrap: wrap; align-items: flex-start; }
+.kicker { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; opacity: .8; }
+h1 { margin: 4px 0 6px; font-size: 30px; line-height: 1.1; }
+.sub { opacity: .85; font-size: 13px; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; max-width: 420px; justify-content: flex-end; }
+.chip { background: rgba(255,255,255,.14); border-radius: 6px; padding: 5px 8px; text-align: center; min-width: 46px; font-size: 11px; }
+.chip b { display: block; font-size: 17px; }
+.chip.on { background: #fff; color: var(--navy); }
+.ctrl { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 14px; font-size: 12px; }
+.ctrl input { border: 0; border-radius: 6px; padding: 5px 8px; font: inherit; }
+.janela { margin-left: auto; padding: 6px 12px; border-radius: 20px; font-weight: 600; }
+.janela.ab { background: var(--grnbg); color: var(--grn); }
+.janela.fe { background: var(--orgbg); color: var(--org); }
+
+/* 4. Navegação */
+nav { display: flex; gap: 6px; flex-wrap: wrap; padding: 12px 28px; background: #fff;
+      border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+nav button { border: 1px solid var(--line); background: #fff; border-radius: 18px; padding: 6px 13px;
+             cursor: pointer; font: inherit; color: var(--txt); }
+nav button.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+nav .sep { width: 1px; background: var(--line); margin: 0 4px; }
+
+/* 5. Indicadores (KPIs) */
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); background: var(--card);
+        border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin-bottom: 22px; }
+.kpi { padding: 14px 16px; border-right: 1px solid var(--line); }
+.kpi:last-child { border: 0; }
+.kpi small { display: block; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--mut); font-weight: 700; }
+.kpi .n { font-size: 30px; font-weight: 800; color: var(--navy); line-height: 1.15; }
+.kpi .n span { font-size: 13px; font-weight: 600; color: var(--mut); }
+.kpi p { margin: 2px 0 0; font-size: 11.5px; color: var(--mut); }
+.kpi.al .n { color: var(--red); }
+
+/* 6. Seções e cartões */
+.sec { margin: 26px 0 8px; display: flex; align-items: center; gap: 10px; }
+.sec i { background: var(--navy); color: #fff; border-radius: 4px; width: 22px; height: 22px; display: grid;
+         place-items: center; font-style: normal; font-size: 12px; font-weight: 700; }
+.sec h2 { font-size: 17px; margin: 0; }
+.sec em { margin-left: auto; color: var(--mut); font-size: 12px; font-style: normal; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.card h3 { margin: 0 0 8px; font-size: 12px; letter-spacing: .07em; text-transform: uppercase; color: var(--navy); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 14px; }
+.stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.stat b { display: block; font-size: 26px; line-height: 1.1; color: var(--navy); }
+.stat span { font-size: 11.5px; color: var(--mut); }
+.stat.al b { color: var(--red); }
+
+/* 7. Tabelas */
+table { width: 100%; border-collapse: collapse; }
+th { font-size: 10.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--mut); text-align: right;
+     padding: 6px 8px; border-bottom: 1px solid var(--line); }
+td { padding: 9px 8px; border-bottom: 1px solid #eef1f3; text-align: right; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+td small { color: var(--mut); font-weight: 400; }
+tr.link { cursor: pointer; }
+tr.link:hover { background: #f6fafb; }
+.bar { height: 11px; display: flex; border-radius: 3px; overflow: hidden; min-width: 140px; background: #eef2f4; }
+.bar i { display: block; background: var(--navy2); }
+.bar i + i { background: var(--teal2); }
+
+/* 8. Etiquetas */
+.bad { background: var(--redbg); color: var(--red); border-radius: 4px; padding: 1px 6px; font-weight: 700; }
+.tag { display: inline-block; border-radius: 4px; padding: 1px 8px; font-size: 12px; font-weight: 600; }
+.tag.sim { background: var(--redbg); color: var(--red); }
+.tag.nao { background: var(--grnbg); color: var(--grn); }
+.tag.ni { background: #eceff1; color: var(--mut); }
+.tag.sim.pos { background: var(--grnbg); color: var(--grn); }
+
+/* 9. Campos editáveis (tela de cada unidade) */
+.fields td { padding: 7px 4px; }
+.fields td:first-child { color: #33444f; white-space: normal; }
+.fields td.v { font-weight: 700; cursor: pointer; min-width: 90px; text-align: right; }
+.fields td.v:hover { background: #eef6f9; }
+.fields td.v.ed { background: #fffbe8; box-shadow: inset 3px 0 var(--org); }
+.fields td.v.lock { cursor: not-allowed; }
+.fields td.v.vazio { color: #b0bcc4; font-weight: 400; }
+.fields input, .fields select { width: 130px; padding: 4px 6px; border: 1px solid var(--teal); border-radius: 5px; font: inherit; }
+.fields .sub td { background: #f6f8f9; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--mut); font-weight: 700; }
+
+/* 10. Capacidade (ex.: observação do HMJCF) */
+.cap { margin: 8px 0; }
+.cap .tr { height: 10px; background: #e8edf0; border-radius: 5px; overflow: hidden; }
+.cap .tr i { display: block; height: 100%; background: var(--teal); }
+.cap.over .tr i { background: var(--red); }
+
+/* 11. Alertas */
+.alert { display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px solid #eef1f3; }
+.alert b.n { min-width: 30px; height: 30px; border-radius: 6px; display: grid; place-items: center; font-size: 15px; }
+.alert .n.r { background: var(--redbg); color: var(--red); }
+.alert .n.o { background: var(--orgbg); color: var(--org); }
+.alert .n.g { background: var(--grnbg); color: var(--grn); }
+
+/* 12. Controles */
+.dayb { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
+.dayb button { border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 5px 11px; cursor: pointer; font: inherit; }
+.dayb input, .dayb select { padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; font: inherit; }
+.dayb .nota { color: var(--mut); }
+.dayb .usuario { margin-left: auto; min-width: 200px; }
+
+/* 13. Avisos */
+#toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: 24px; background: #222; color: #fff;
+         padding: 10px 16px; border-radius: 8px; display: none; z-index: 30; }
+
+/* 14. Responsivo */
+@media (max-width: 700px) {
+  header { padding: 16px; }
+  h1 { font-size: 23px; }
+  main { padding: 14px 10px 90px; }
+  .chips { justify-content: flex-start; }
+}
+
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="top">
+    <div>
+      <div class="kicker">Secretaria de Saúde de São José dos Campos · DGHE · Round diário</div>
+      <h1>A rede de urgência e emergência</h1>
+      <div class="sub" id="sub">carregando…</div>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="ctrl">
+    <label>De <input type="date" id="ini"></label>
+    <label>até <input type="date" id="fim"></label>
+    <span class="sub">registro às 10h</span>
+    <span class="janela" id="janela"></span>
+  </div>
+</header>
+
+<nav id="nav" aria-label="Unidades"></nav>
+<main id="main"></main>
+<div id="toast" role="status"></div>
+  <script>
+(function () {
+'use strict';
+// Funções de apoio: seletor, formatação, datas, chamadas à API e aviso na tela.
+
+const $ = (seletor) => document.querySelector(seletor);
+
+/** Escapa texto antes de colocá-lo em HTML. */
+const esc = (s) =>
+  String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+/** Número no padrão brasileiro; vazio vira "–". */
+const fmt = (x, casas = 0) =>
+  x == null ? "–" : Number(x).toLocaleString("pt-BR", { maximumFractionDigits: casas, minimumFractionDigits: casas });
+
+const dataBR = (iso) => iso.split("-").reverse().join("/");
+
+const DIAS_SEMANA = ["DOM", "SEG", "TER", "QUA", "QUI", "SEX", "SÁB"];
+const diaDaSemana = (iso) => DIAS_SEMANA[new Date(iso + "T12:00:00").getDay()];
+
+function somaDias(iso, n) {
+  const d = new Date(iso + "T12:00:00");
+  d.setDate(d.getDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+
+/** Chama a API do servidor; em caso de erro lança uma exceção com a mensagem do servidor. */
+async function api(caminho, opcoes) {
+  const resposta = await fetch(caminho, opcoes);
+  const dados = await resposta.json();
+  if (!resposta.ok) throw new Error(dados.erro || "Erro");
+  return dados;
+}
+
+function aviso(texto) {
+  const el = $("#toast");
+  el.textContent = texto;
+  el.style.display = "block";
+  clearTimeout(el._timer);
+  el._timer = setTimeout(() => (el.style.display = "none"), 3500);
+}
+
+// Edição de valores direto na tabela: clique, digite e confirme com Enter (Esc cancela).
+
+const CHAVE_NOME = "round_usr";
+
+const nomeSalvo = () => localStorage.getItem(CHAVE_NOME) || "";
+const salvarNome = (nome) => localStorage.setItem(CHAVE_NOME, nome);
+
+/** Liga a edição em todas as células de valor (td.v) dentro de `raiz`. */
+function ativarEdicao(raiz, { unidade, data, campos, aoTerminar }) {
+  raiz.querySelectorAll("td.v").forEach((td) => {
+    td.onclick = () => editar(td, unidade, data, campos.find((c) => c.campo_id == td.dataset.id), aoTerminar);
+  });
+}
+
+function criarControle(campo) {
+  const atual = campo.valor_num != null ? campo.valor_num : campo.valor_texto ?? "";
+  let el;
+  if (campo.tipo === "simnao") {
+    el = document.createElement("select");
+    ["", "Sim", "Não", "Não informado"].forEach((o) => el.add(new Option(o || "(vazio)", o)));
+  } else {
+    el = document.createElement("input");
+    if (campo.tipo === "numero" || campo.tipo === "tempo") {
+      el.inputMode = "decimal";
+      el.placeholder = campo.tipo === "tempo" ? "minutos" : "";
+    }
+  }
+  el.value = atual;
+  return el;
+}
+
+function editar(td, unidade, data, campo, aoTerminar) {
+  if (td.querySelector("input,select")) return;
+  if (td.classList.contains("lock")) return aviso("Registro de hoje fechado. Abre às 10h00 e fecha às 11h00.");
+
+  const el = criarControle(campo);
+  td.innerHTML = "";
+  td.appendChild(el);
+  el.focus();
+
+  let encerrado = false;
+  const salvar = async () => {
+    if (encerrado) return;
+    encerrado = true;
+    try {
+      await api("/api/registro", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ unidade: unidade.codigo, data, campo_id: campo.campo_id, valor: el.value, usuario: nomeSalvo() }),
+      });
+      aviso("Alteração salva.");
+    } catch (erro) {
+      aviso(erro.message);
+    }
+    aoTerminar();
+  };
+  el.onkeydown = (e) => {
+    if (e.key === "Enter") salvar();
+    if (e.key === "Escape") { encerrado = true; aoTerminar(); }
+  };
+  el.onblur = salvar;
+  if (el.tagName === "SELECT") el.onchange = salvar;
+}
+
+// Telas do site. Cada função recebe dados e DEVOLVE HTML (texto); quem coloca na página é o main.js.
+
+const LIMITE_VERDE_MIN = 120;                       // referência do Protocolo de Manchester
+const ehUesm = (u) => u.codigo === "uesm";
+
+// ------------------------------------------------------------------ blocos reutilizáveis
+const secao = (n, titulo, nota = "") =>
+  `<div class="sec"><i>${n}</i><h2>${titulo}</h2><em>${nota}</em></div>`;
+
+const kpi = ({ titulo, valor, unidade = "", nota = "", alerta = false }) =>
+  `<div class="kpi ${alerta ? "al" : ""}"><small>${titulo}</small>` +
+  `<div class="n">${valor}${unidade ? `<span>${unidade}</span>` : ""}</div><p>${nota}</p></div>`;
+
+const kpis = (lista) => `<div class="kpis">${lista.join("")}</div>`;
+
+const stat = (valor, texto, alerta = false) =>
+  `<div class="stat ${alerta ? "al" : ""}"><b>${valor}</b><span>${texto}</span></div>`;
+
+// ================================================================== TELA: VISÃO GERAL DA REDE
+function htmlRede(U) {
+  const soma = (k) => U.reduce((total, u) => total + (u[k] || 0), 0);
+  const portas = U.filter((u) => !ehUesm(u) && u.atend_dia != null);         // unidades com porta clínica/pediátrica
+  const volume = portas.reduce((t, u) => t + u.atend_dia, 0);
+  const esperaMedia = volume ? portas.reduce((t, u) => t + (u.espera_med || 0) * u.atend_dia, 0) / volume : null;
+  const maiorEspera = portas.filter((u) => u.espera_med != null).sort((a, b) => b.espera_med - a.espera_med)[0];
+  const acimaDoLimite = portas.filter((u) => u.verde_max > LIMITE_VERDE_MIN);
+  const uesm = U.find(ehUesm);
+
+  let n = 1;
+  const partes = [
+    kpis([
+      kpi({ titulo: "Atendimentos na porta", valor: fmt(volume), unidade: "/dia", nota: "UPAs, HMJCF e HCS · clínicos + pediátricos" }),
+      kpi({ titulo: "Espera médica", valor: fmt(esperaMedia), unidade: "min", nota: "média ponderada da rede" }),
+      kpi({ titulo: "Aguardando SIRESP", valor: fmt(soma("siresp_pacdia")), unidade: "pac.-dia", nota: "soma no período" }),
+      kpi({ titulo: "Intubados > 24 h", valor: fmt(soma("intub24_dias")), unidade: "registros", nota: "unidade-dia com ≥1 caso", alerta: soma("intub24_dias") > 0 }),
+      kpi({ titulo: "Eventos sentinela", valor: fmt(soma("sentinelas")), alerta: soma("sentinelas") > 0,
+            nota: `${fmt(soma("cat"))} acidente(s) com CAT · ${fmt(soma("reclamacoes"))} reclamação(ões) grave(s)` }),
+    ]),
+    secao(n++, "Porta de entrada", "média por dia registrado"),
+    tabelaPorta(U, portas, maiorEspera, acimaDoLimite),
+    secao(n++, "Observação, regulação e filas"),
+    tabelaObservacao(U),
+  ];
+  if (uesm && uesm.dias) partes.push(secao(n++, "Saúde mental · UESM", "média por dia registrado"), cartoesUesm(uesm));
+  partes.push(
+    secao(n++, "Segurança, recursos e alertas", "ocorrências do período"),
+    blocoAlertas(U, soma),
+    `<p class="foot">Fonte: planilha “2026 Round Diário DGHE”, carregada em banco de dados. Médias consideram apenas os dias preenchidos. ` +
+    `Departamento de Gestão Hospitalar e de Emergências · SMS São José dos Campos.</p>`
+  );
+  return partes.join("");
+}
+
+function tabelaPorta(U, portas, maiorEspera, acimaDoLimite) {
+  const maxAtend = Math.max(...portas.map((u) => u.atend_dia), 1);
+  const ordenadas = [...U].sort((a, b) => (b.atend_dia ?? -1) - (a.atend_dia ?? -1));
+  const texto =
+    (maiorEspera ? `<b>${esc(maiorEspera.nome)}</b> tem a maior espera médica da rede, <b>${fmt(maiorEspera.espera_med)} min</b> em média. ` : "") +
+    (acimaDoLimite.length
+      ? `Unidades acima de ${LIMITE_VERDE_MIN} min para pacientes verdes: ${acimaDoLimite.map((u) => `<b>${esc(u.nome)}</b> (${fmt(u.verde_max)} min)`).join(", ")}.`
+      : `Nenhuma unidade passou de ${LIMITE_VERDE_MIN} min de espera para pacientes verdes.`);
+  return `<p class="lede">${texto}</p><div class="card" style="overflow:auto"><table>
+    <tr><th>Unidade</th><th>Atendimentos por dia</th><th>Espera médica</th><th>Verde (máx.)</th><th>Aguardando (máx.)</th><th>Fast track</th></tr>
+    ${ordenadas.map((u) => linhaPorta(u, maxAtend)).join("")}</table>
+    <p class="und" style="margin-top:8px"><span style="color:var(--navy2)">■</span> clínicos <span style="color:var(--teal2)">■</span> pediátricos ·
+    UESM: psiquiátricos adulto/pediátrico · clique numa unidade para detalhar</p></div>`;
+}
+
+function linhaPorta(u, maxAtend) {
+  const uesm = ehUesm(u);
+  const barraA = uesm ? u.psi_adulto : u.atend_clin;
+  const barraB = uesm ? u.psi_ped : u.atend_ped;
+  const largura = Math.max(6, ((u.atend_dia || 0) / maxAtend) * 100);
+  const espera = uesm ? u.psi_espera_adulto : u.espera_med;
+  const verde = uesm ? "n/a"
+    : u.verde_max > LIMITE_VERDE_MIN ? `<span class="bad">${fmt(u.verde_max)} min</span>`
+    : `${fmt(u.verde_max)} <small>min</small>`;
+  const fastTrack = u.fast_track_total ? `${u.fast_track_dias}/${u.fast_track_total} d` : "–";
+  return `<tr class="link" data-a="${u.codigo}">
+    <td><b>${esc(u.nome)}</b><span class="und">${esc(u.tipo)} · ${u.dias} dias</span></td>
+    <td style="text-align:left"><div style="display:flex;gap:10px;align-items:center">
+      <b style="min-width:62px">${fmt(u.atend_dia)}<small>/dia</small></b>
+      <div class="bar" style="width:${largura}%"><i style="flex:${barraA || 0}"></i><i style="flex:${barraB || 0}"></i></div></div></td>
+    <td><b>${fmt(espera)}</b> <small>min</small></td><td>${verde}</td>
+    <td>${fmt(u.aguardando_max)} <small>pac.</small></td><td>${fastTrack}</td></tr>`;
+}
+
+function tabelaObservacao(U) {
+  const linhas = U.map((u) => `<tr class="link" data-a="${u.codigo}"><td><b>${esc(u.nome)}</b></td>
+    <td>${fmt(u.obs_adulto, 1)}</td>
+    <td>${u.obs24_max > 0 ? `<span class="bad">${fmt(u.obs24_max)}</span>` : fmt(u.obs24_max)}</td>
+    <td>${fmt(u.siresp_pacdia)}</td>
+    <td>${u.intub24_dias ? `<span class="bad">${u.intub24_dias}</span>` : "0"}</td></tr>`).join("");
+  return `<div class="card" style="overflow:auto"><table>
+    <tr><th>Unidade</th><th>Obs. adulto (média/dia)</th><th>Obs. &gt; 24 h (pico)</th><th>SIRESP (pac.-dia)</th><th>Intubado &gt; 24 h (dias)</th></tr>
+    ${linhas}</table></div>`;
+}
+
+function cartoesUesm(u) {
+  const leitos = (u.leitos || []).map((l) => `<tr><td>${esc(l.rotulo)}</td><td><b>${fmt(l.media, 1)}</b></td></tr>`).join("");
+  return `<div class="grid">
+    <div class="card"><h3>Porta psiquiátrica</h3><div class="stats">
+      ${stat(fmt(u.psi_adulto), "atendimentos adultos por dia")}
+      ${stat(fmt(u.psi_ped, 1), "atendimentos pediátricos por dia")}
+      ${stat(`${fmt(u.psi_espera_adulto)} min`, "espera adulto (média)")}
+      ${stat(`${fmt(u.psi_espera_ped)} min`, "espera pediátrica (média)")}</div></div>
+    <div class="card"><h3>Observação</h3><div class="stats">
+      ${stat(fmt(u.obs_adulto, 1), "adultos em observação por dia")}
+      ${stat(fmt(u.obs24_max), "pico com mais de 24 h em observação", u.obs24_max > 0)}
+      ${stat(fmt(u.transferencia_max), "aguardando transferência (pico)")}
+      ${stat(fmt(u.alta_abrigo_max), "alta aguardando abrigo ou família (pico)")}</div></div>
+    <div class="card"><h3>Leitos disponíveis (média)</h3><table class="fields">${leitos}</table>
+      <p class="und" style="margin-top:6px">Média 0 = sem vaga durante o período.</p></div></div>`;
+}
+
+function blocoAlertas(U, soma) {
+  const alerta = (n, cor, titulo, detalhe = "") =>
+    `<div class="alert"><b class="n ${cor}">${n}</b><div><b>${titulo}</b>${detalhe ? `<br>${detalhe}` : ""}</div></div>`;
+  const comSuicidio = U.filter((u) => u.suicidio > 0).sort((a, b) => b.suicidio - a.suicidio);
+  const comEquipamento = U.filter((u) => u.equip_dias > 0);
+  return `<div class="grid"><div class="card">
+    ${alerta(soma("sentinelas"), soma("sentinelas") ? "r" : "g", "Eventos sentinela",
+             soma("sentinelas") ? "Veja o detalhamento na aba de cada unidade." : "Nenhum evento sentinela registrado.")}
+    ${alerta(fmt(soma("cat")), soma("cat") ? "r" : "g", "Acidentes ocupacionais com CAT")}
+    ${alerta(soma("reclamacoes"), soma("reclamacoes") ? "o" : "g", "Reclamações graves")}
+    ${alerta(fmt(soma("suicidio")), "o", "Pacientes com ideação ou tentativa de suicídio",
+             comSuicidio.map((u) => `${esc(u.nome)} <b>${fmt(u.suicidio)}</b>`).join(" · ") || "–")}</div>
+    <div class="card"><b>Equipamentos ou serviços críticos fora de operação</b>
+    <p class="lede">${comEquipamento.length ? comEquipamento.map((u) => `${esc(u.nome)}: <b>${u.equip_dias}</b> dia(s)`).join(" · ") : "Nenhum registro."}</p></div></div>`;
+}
+
+// ================================================================== TELA: UMA UNIDADE
+const camposNumericos = (campos) => campos.filter((c) => c.tipo === "numero" || c.tipo === "tempo");
+
+/** Campo do gráfico quando o usuário ainda não escolheu: espera médica, ou atendimentos psiquiátricos na UESM. */
+function campoSeriePadrao(campos) {
+  const nums = camposNumericos(campos);
+  for (const chave of ["espera_med", "psi_atend_adulto"]) {
+    const achado = nums.find((c) => c.chave === chave);
+    if (achado) return achado.campo_id;
+  }
+  return nums.length ? nums[0].campo_id : null;
+}
+
+function htmlUnidade({ unidade: u, R, campos, data, janela: j, campoSerie }) {
+  const bloqueado = data === j.hoje && !j.aberta;
+  const grupos = agruparPorSecao(campos);
+  return [
+    kpis(ehUesm(u) ? kpisUesm(R) : kpisPadrao(R)),
+    barraDoDia(data, j, bloqueado),
+    cartoesDeCapacidade(campos),
+    `<div class="grid">${grupos.map((g, i) => cartaoDeCampos(g, i + 1, bloqueado)).join("")}</div>`,
+    secao(grupos.length + 1, "Evolução no período"),
+    `<div class="card"><div class="dayb"><select id="scampo">${camposNumericos(campos).map((c) =>
+      `<option value="${c.campo_id}" ${c.campo_id === campoSerie ? "selected" : ""}>${esc(c.rotulo.slice(0, 80))}</option>`).join("")}</select></div>
+      <div id="graf"></div></div>`,
+    `<p class="foot">Dados do banco de dados · registro diário das 10h às 11h.</p>`,
+  ].join("");
+}
+
+function kpiOcorrencias(R) {
+  const total = R.sentinelas + R.cat + R.reclamacoes;
+  const suicidio = R.suicidio > 0 ? ` · ${fmt(R.suicidio)} ideação/tentativa de suicídio` : "";
+  return kpi({ titulo: "Ocorrências", valor: total, alerta: total > 0,
+               nota: `${R.sentinelas} sentinela · ${fmt(R.cat)} CAT · ${R.reclamacoes} reclamação${suicidio}` });
+}
+
+const kpisPadrao = (R) => [
+  kpi({ titulo: "Atendimentos", valor: fmt(R.atend_dia), unidade: "/dia", nota: `${R.dias} dias registrados no período` }),
+  kpi({ titulo: "Espera médica", valor: fmt(R.espera_med), unidade: "min", nota: "média do período" }),
+  kpi({ titulo: "Espera verde (máx.)", valor: fmt(R.verde_max), unidade: "min", nota: "referência Manchester: 120 min", alerta: R.verde_max > LIMITE_VERDE_MIN }),
+  kpi({ titulo: "Observação adulto", valor: fmt(R.obs_adulto, 1), nota: `média/dia · pico &gt;24 h: ${fmt(R.obs24_max)}` }),
+  kpiOcorrencias(R),
+];
+
+const kpisUesm = (R) => [
+  kpi({ titulo: "Atendimentos psiq.", valor: fmt(R.atend_dia), unidade: "/dia", nota: `${fmt(R.psi_adulto)} adultos · ${fmt(R.psi_ped, 1)} pediátricos · ${R.dias} dias` }),
+  kpi({ titulo: "Espera adulto", valor: fmt(R.psi_espera_adulto), unidade: "min", nota: `pediátrica: ${fmt(R.psi_espera_ped)} min` }),
+  kpi({ titulo: "Aguardando atend. (máx.)", valor: fmt(R.aguardando_max), unidade: "pac.", nota: "pico no período" }),
+  kpi({ titulo: "Observação adulto", valor: fmt(R.obs_adulto, 1), nota: `média/dia · pico &gt;24 h: ${fmt(R.obs24_max)}` }),
+  kpiOcorrencias(R),
+];
+
+const barraDoDia = (data, j, bloqueado) => `<div class="dayb">
+  <button id="prev">◀</button><input type="date" id="dia" value="${data}" max="${j.hoje}"><button id="next">▶</button>
+  <span class="nota">${bloqueado ? "🔒 Hoje só pode ser editado das 10h às 11h." : "Clique em um valor para corrigir. Toda alteração fica registrada."}</span>
+  <input id="usr" class="usuario" placeholder="Seu nome (para o histórico)"></div>`;
+
+/** Campos com capacidade (ex.: observação do HMJCF) viram uma barra de ocupação. */
+function cartoesDeCapacidade(campos) {
+  const lista = campos.filter((c) => c.capacidade && c.valor_num != null);
+  if (!lista.length) return "";
+  return `<div class="grid" style="margin-bottom:14px">${lista.map((c) => {
+    const pct = (c.valor_num / c.capacidade) * 100;
+    return `<div class="card cap ${pct > 100 ? "over" : ""}"><h3>${esc(c.rotulo)}</h3>
+      <b style="font-size:26px">${fmt(pct)}%</b> <span class="und" style="display:inline">${fmt(c.valor_num)} pacientes para ${c.capacidade} leitos</span>
+      <div class="tr"><i style="width:${Math.min(100, pct)}%"></i></div></div>`;
+  }).join("")}</div>`;
+}
+
+function agruparPorSecao(campos) {
+  const grupos = [];
+  for (const c of campos) {
+    const nome = c.secao || "Geral";
+    let g = grupos.find((x) => x.nome === nome);
+    if (!g) grupos.push((g = { nome, campos: [] }));
+    g.campos.push(c);
+  }
+  return grupos;
+}
+
+function cartaoDeCampos(grupo, numero, bloqueado) {
+  let subsecaoAtual = "";
+  const linhas = grupo.campos.map((c) => {
+    let cabecalho = "";
+    if (c.subsecao && c.subsecao !== subsecaoAtual) {
+      subsecaoAtual = c.subsecao;
+      cabecalho = `<tr class="sub"><td colspan="2">${esc(subsecaoAtual)}</td></tr>`;
+    }
+    const v = formatarValor(c);
+    return `${cabecalho}<tr><td>${esc(c.rotulo)}</td>
+      <td class="v ${v.vazio ? "vazio" : ""} ${c.editado ? "ed" : ""} ${bloqueado ? "lock" : ""}" data-id="${c.campo_id}"
+          title="${c.editado ? "Valor corrigido manualmente" : ""}">${v.html}</td></tr>`;
+  }).join("");
+  return `<div class="card"><h3>${numero} · ${esc(grupo.nome)}</h3><table class="fields">${linhas}</table></div>`;
+}
+
+/** Texto exibido para o valor de um campo, conforme o tipo. */
+function formatarValor(c) {
+  const num = c.valor_num, texto = c.valor_texto;
+  if (num == null && texto == null) return { html: "—", vazio: true };
+  if (c.tipo === "tempo") {
+    const alerta = c.chave === "espera_verde" && num > LIMITE_VERDE_MIN ? ' <span class="bad">&gt;120</span>' : "";
+    return { html: `${fmt(num)} min${alerta}` };
+  }
+  if (c.tipo === "numero") {
+    return { html: fmt(num) + (c.capacidade ? ` <small style="color:var(--mut)">/ ${c.capacidade}</small>` : "") };
+  }
+  if (c.tipo === "simnao") return { html: `<span class="tag ${classeSimNao(c.chave, texto)}">${esc(texto)}</span>` };
+  return { html: esc(texto) };
+}
+
+/** Cor da etiqueta Sim/Não: para a maioria dos campos "Sim" é ruim; em "escala médica" e "fast track" é bom. */
+function classeSimNao(chave, texto) {
+  const s = String(texto).toLowerCase();
+  const simEhBom = chave === "escala_medica" || chave === "fast_track";
+  if (s === "sim") return simEhBom ? "sim pos" : "sim";
+  if (s === "não" || s === "nao") return simEhBom ? "sim" : "nao";
+  return "ni";
+}
+
+// Gráfico de linha (SVG) da evolução de um campo numérico.
+
+function htmlGrafico(serie) {
+  if (serie.length < 2) return '<p class="und">Dados insuficientes para o gráfico.</p>';
+  const L = 900, A = 220, margem = 36;
+  const max = Math.max(...serie.map((p) => p.v), 1);
+  const x = (i) => margem + (i * (L - margem - 12)) / (serie.length - 1);
+  const y = (v) => A - 24 - (v / max) * (A - 50);
+  const linha = serie.map((p, i) => `${x(i)},${y(p.v)}`).join(" ");
+  const pontos = serie
+    .map((p, i) => `<circle cx="${x(i)}" cy="${y(p.v)}" r="3" fill="#12506f"><title>${dataBR(p.data)}: ${fmt(p.v, 1)}</title></circle>`)
+    .join("");
+  return `<svg viewBox="0 0 ${L} ${A}" width="100%" role="img" aria-label="Evolução do campo selecionado">
+    <line x1="${margem}" x2="${L - 8}" y1="${y(0)}" y2="${y(0)}" stroke="#dfe5e9"/>
+    <text x="2" y="${y(max) + 4}">${fmt(max)}</text><text x="2" y="${y(0) + 4}">0</text>
+    <polyline points="${linha}" fill="none" stroke="#12506f" stroke-width="2.4"/>${pontos}
+    <text x="${margem}" y="${A - 5}">${dataBR(serie[0].data)}</text>
+    <text x="${L - 60}" y="${A - 5}">${dataBR(serie[serie.length - 1].data)}</text></svg>`;
+}
+
+// Ponto de partida do site: estado, navegação, cabeçalho e ligação das telas com a API.
+
+
+
+
+const DIAS_PADRAO = 7;            // período inicial: últimos 7 dias com dados
+const DIAS_NO_GRAFICO = 30;
+const GRUPOS_DO_MENU = ["Hospital", "UPA", "Saúde mental"];
+
+const estado = { meta: null, ini: null, fim: null, aba: "rede", data: null, campoSerie: null };
+
+// ------------------------------------------------------------------ início
+async function iniciar() {
+  estado.meta = await api("/api/meta");
+  if (!estado.meta.ultima_data) {
+    $("#main").innerHTML = '<div class="card">O banco ainda está vazio. Rode <b>python importar_xlsx.py --reset</b> e atualize a página.</div>';
+    return;
+  }
+  estado.fim = estado.meta.ultima_data;
+  estado.ini = somaDias(estado.fim, -(DIAS_PADRAO - 1));
+  estado.data = estado.fim;
+
+  $("#ini").value = estado.ini;
+  $("#fim").value = estado.fim;
+  $("#ini").onchange = (e) => { estado.ini = e.target.value; renderizar(); };
+  $("#fim").onchange = (e) => { estado.fim = e.target.value; estado.data = estado.fim; renderizar(); };
+
+  montarMenu();
+  atualizarJanela();
+  setInterval(atualizarJanela, 30000);
+  renderizar();
+}
+
+// ------------------------------------------------------------------ cabeçalho e menu
+function montarMenu() {
+  const botao = (codigo, nome) => `<button data-a="${codigo}">${esc(nome)}</button>`;
+  const partes = [botao("rede", "Visão geral")];
+  for (const tipo of GRUPOS_DO_MENU) {
+    const lista = estado.meta.unidades.filter((u) => u.tipo === tipo);
+    if (lista.length) partes.push('<span class="sep"></span>' + lista.map((u) => botao(u.codigo, u.nome)).join(""));
+  }
+  $("#nav").innerHTML = partes.join("");
+  $("#nav").onclick = (e) => { if (e.target.dataset.a) irPara(e.target.dataset.a); };
+}
+
+function irPara(aba) {
+  estado.aba = aba;
+  estado.campoSerie = null;
+  renderizar();
+  window.scrollTo(0, 0);
+}
+
+async function atualizarJanela() {
+  const j = await api("/api/janela");
+  estado.meta.janela = j;
+  const el = $("#janela");
+  el.className = "janela " + (j.aberta ? "ab" : "fe");
+  el.textContent = j.aberta
+    ? (j.livre ? "Registro liberado (modo teste)" : "● Registro aberto até 11h00")
+    : "● Registro fechado · abre às 10h00";
+}
+
+function desenharCabecalho() {
+  let chips = "";
+  for (let d = estado.ini, i = 0; i < 40 && d <= estado.fim; d = somaDias(d, 1), i++) {
+    const ativo = d === estado.data && estado.aba !== "rede" ? "on" : "";
+    chips += `<div class="chip ${ativo}">${diaDaSemana(d)}<b>${d.slice(8)}</b></div>`;
+  }
+  $("#chips").innerHTML = chips;
+  $("#sub").textContent = `${dataBR(estado.ini)} a ${dataBR(estado.fim)} · ${estado.meta.unidades.length} unidades · retrato diário das 10h`;
+}
+
+// ------------------------------------------------------------------ telas
+async function renderizar() {
+  desenharCabecalho();
+  document.querySelectorAll("#nav button").forEach((b) => b.classList.toggle("on", b.dataset.a === estado.aba));
+  $("#main").innerHTML = '<p class="sub" style="color:var(--mut)">carregando…</p>';
+  try {
+    if (estado.aba === "rede") await telaRede();
+    else await telaUnidade();
+  } catch (erro) {
+    $("#main").innerHTML = `<div class="card">Erro: ${esc(erro.message)}</div>`;
+  }
+}
+
+const buscarResumo = () => api(`/api/resumo?inicio=${estado.ini}&fim=${estado.fim}`);
+
+async function telaRede() {
+  const resumo = await buscarResumo();
+  $("#main").innerHTML = htmlRede(resumo.unidades);
+  $("#main").querySelectorAll("tr.link").forEach((tr) => (tr.onclick = () => irPara(tr.dataset.a)));
+}
+
+async function telaUnidade() {
+  const unidade = estado.meta.unidades.find((u) => u.codigo === estado.aba);
+  const [dia, resumo] = await Promise.all([api(`/api/unidade/${unidade.codigo}?data=${estado.data}`), buscarResumo()]);
+  const R = resumo.unidades.find((u) => u.codigo === unidade.codigo);
+  if (estado.campoSerie == null) estado.campoSerie = campoSeriePadrao(dia.campos);
+
+  $("#main").innerHTML = htmlUnidade({ unidade, R, campos: dia.campos, data: dia.data, janela: estado.meta.janela, campoSerie: estado.campoSerie });
+
+  const usuario = $("#usr");
+  usuario.value = nomeSalvo();
+  usuario.onchange = () => salvarNome(usuario.value);
+  $("#dia").onchange = (e) => { estado.data = e.target.value; renderizar(); };
+  $("#prev").onclick = () => { estado.data = somaDias(estado.data, -1); renderizar(); };
+  $("#next").onclick = () => { if (estado.data < estado.meta.janela.hoje) { estado.data = somaDias(estado.data, 1); renderizar(); } };
+  $("#scampo").onchange = (e) => { estado.campoSerie = Number(e.target.value); desenharGrafico(unidade); };
+  ativarEdicao($("#main"), { unidade, data: estado.data, campos: dia.campos, aoTerminar: renderizar });
+  desenharGrafico(unidade);
+}
+
+async function desenharGrafico(unidade) {
+  if (!estado.campoSerie) return;
+  const inicio = somaDias(estado.fim, -(DIAS_NO_GRAFICO - 1));
+  const serie = await api(`/api/serie/${unidade.codigo}/${estado.campoSerie}?inicio=${inicio}&fim=${estado.fim}`);
+  const el = $("#graf");
+  if (el) el.innerHTML = htmlGrafico(serie);
+}
+
+iniciar();
+
+})();
+  </script>
+
+</body>
+</html>
