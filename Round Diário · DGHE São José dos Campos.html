@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<!-- saved from url=(0022)http://localhost:8000/ -->
+<html lang="pt-BR"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Round Diário · DGHE São José dos Campos</title>
+  <link rel="stylesheet" href="./Round Diário · DGHE São José dos Campos_files/estilos.css">
+</head>
+<body>
+
+<header>
+  <div class="top">
+    <div>
+      <div class="kicker">Secretaria de Saúde de São José dos Campos · DGHE · Round diário</div>
+      <h1>A rede de urgência e emergência</h1>
+      <div class="sub" id="sub">20/11/2026 a 26/11/2026 · 9 unidades · retrato diário das 10h</div>
+    </div>
+    <div class="chips" id="chips"><div class="chip ">SEX<b>20</b></div><div class="chip ">SÁB<b>21</b></div><div class="chip ">DOM<b>22</b></div><div class="chip ">SEG<b>23</b></div><div class="chip ">TER<b>24</b></div><div class="chip ">QUA<b>25</b></div><div class="chip on">QUI<b>26</b></div></div>
+  </div>
+  <div class="ctrl">
+    <label>De <input type="date" id="ini"></label>
+    <label>até <input type="date" id="fim"></label>
+    <span class="sub">registro às 10h</span>
+    <span class="janela fe" id="janela">● Registro fechado · abre às 10h00</span>
+  </div>
+</header>
+
+<nav id="nav" aria-label="Unidades"><button data-a="rede" class="">Visão geral</button><span class="sep"></span><button data-a="hmjcf" class="on">HMJCF</button><button data-a="hcs">HCS</button><span class="sep"></span><button data-a="campo-dos-alemaes">Campo dos Alemães</button><button data-a="novo-horizonte">Novo Horizonte</button><button data-a="alto-da-ponte">Alto da Ponte</button><button data-a="putim">Putim</button><button data-a="eugenio-de-melo">Eugênio de Melo</button><button data-a="sao-francisco-xavier">São Francisco Xavier</button><span class="sep"></span><button data-a="uesm">UESM</button></nav>
+<main id="main"><div class="kpis"><div class="kpi "><small>Atendimentos</small><div class="n">613<span>/dia</span></div><p>7 dias registrados no período</p></div><div class="kpi "><small>Espera médica</small><div class="n">62<span>min</span></div><p>média do período</p></div><div class="kpi al"><small>Espera verde (máx.)</small><div class="n">127<span>min</span></div><p>referência Manchester: 120 min</p></div><div class="kpi "><small>Observação adulto</small><div class="n">53,7</div><p>média/dia · pico &gt;24 h: –</p></div><div class="kpi "><small>Ocorrências</small><div class="n">0</div><p>0 sentinela · 0 CAT · 0 reclamação · 1 ideação/tentativa de suicídio</p></div></div><div class="dayb">
+  <button id="prev">◀</button><input type="date" id="dia" value="2026-11-26" max="2026-12-02"><button id="next">▶</button>
+  <span class="nota">Clique em um valor para corrigir. Toda alteração fica registrada.</span>
+  <input id="usr" class="usuario" placeholder="Seu nome (para o histórico)"></div><div class="grid" style="margin-bottom:14px"><div class="card cap over"><h3>Observação adulto - total de pacientes- PS VERDE</h3>
+      <b style="font-size:26px">225%</b> <span class="und" style="display:inline">54 pacientes para 24 leitos</span>
+      <div class="tr"><i style="width:100%"></i></div></div><div class="card cap "><h3>Observação pediatria - total de pacientes</h3>
+      <b style="font-size:26px">73%</b> <span class="und" style="display:inline">8 pacientes para 11 leitos</span>
+      <div class="tr"><i style="width:72.72727272727273%"></i></div></div><div class="card cap over"><h3>Box adulto - total de pacientes BOX+ UCP</h3>
+      <b style="font-size:26px">200%</b> <span class="und" style="display:inline">16 pacientes para 8 leitos</span>
+      <div class="tr"><i style="width:100%"></i></div></div><div class="card cap "><h3>Box pediatria - total de pacientes</h3>
+      <b style="font-size:26px">0%</b> <span class="und" style="display:inline">0 pacientes para 3 leitos</span>
+      <div class="tr"><i style="width:0%"></i></div></div></div><div class="grid"><div class="card"><h3>1 · Geral</h3><table class="fields"><tbody><tr><td>Hora do registro</td>
+      <td class="v   " data-id="1" title="">10:00</td></tr><tr><td>Responsável pelo registro</td>
+      <td class="v   " data-id="2" title="">Rosângela</td></tr></tbody></table></div><div class="card"><h3>2 · SEGURANÇA</h3><table class="fields"><tbody><tr><td>Evento sentinela nas últimas 24 horas</td>
+      <td class="v   " data-id="3" title=""><span class="tag ni">Não informado</span></td></tr><tr><td>Acidente ocupacional com CAT</td>
+      <td class="v vazio  " data-id="4" title="">—</td></tr><tr><td>Alguma reclamação grave de ontem para hoje?</td>
+      <td class="v   " data-id="5" title=""><span class="tag ni">Não informado</span></td></tr><tr><td>Detalhamento de evento, acidente ou reclamação relevante</td>
+      <td class="v vazio  " data-id="6" title="">—</td></tr></tbody></table></div><div class="card"><h3>3 · PRONTO-SOCORRO</h3><table class="fields"><tbody><tr class="sub"><td colspan="2">PORTA - ONTEM</td></tr><tr><td>Total de atendimentos pediátricos ontem</td>
+      <td class="v   " data-id="7" title="">150</td></tr><tr><td>Tempo de espera pediátrico ontem (consolidado)</td>
+      <td class="v   " data-id="8" title="">42 min</td></tr><tr><td>Total de atendimentos clínicos ontem</td>
+      <td class="v   " data-id="9" title="">538</td></tr><tr><td>Tempo de espera médico ontem (consolidado)</td>
+      <td class="v   " data-id="10" title="">79 min</td></tr><tr class="sub"><td colspan="2">PORTA - HOJE</td></tr><tr><td>Atendimentos médicos clínicos e pediátricos até o momento</td>
+      <td class="v   " data-id="11" title="">187</td></tr><tr><td>Quantidade de pacientes aguardando atendimento médico</td>
+      <td class="v   " data-id="12" title="">37</td></tr><tr><td>Tempo de espera para classificação de risco</td>
+      <td class="v   " data-id="13" title="">48 min</td></tr><tr><td>Tempo de espera para atendimento médico (VERDE)</td>
+      <td class="v   " data-id="14" title="">99 min</td></tr><tr><td>Abertura de FAST TRACK</td>
+      <td class="v   " data-id="15" title=""><span class="tag sim pos">Sim</span></td></tr><tr><td>Alerta epidemiológico</td>
+      <td class="v   " data-id="16" title=""><span class="tag ni">Não informado</span></td></tr><tr><td>Pacientes com ideação ou tentativa de suicídio</td>
+      <td class="v   " data-id="17" title="">0</td></tr></tbody></table></div><div class="card"><h3>4 · OBSERVAÇÃO</h3><table class="fields"><tbody><tr><td>Observação adulto - total de pacientes- PS VERDE</td>
+      <td class="v   " data-id="18" title="">54 <small style="color:var(--mut)">/ 24</small></td></tr><tr><td>Observação adulto - pacientes aguardando leito de internação</td>
+      <td class="v   " data-id="19" title="">34</td></tr><tr><td>Observação pediatria - total de pacientes</td>
+      <td class="v   " data-id="20" title="">8 <small style="color:var(--mut)">/ 11</small></td></tr><tr><td>Observação pediatria - pacientes aguardando leito de internação</td>
+      <td class="v   " data-id="21" title="">0</td></tr><tr><td>Isolamento - total de pacientes</td>
+      <td class="v   " data-id="22" title="">0</td></tr><tr><td>Box adulto - total de pacientes BOX+ UCP</td>
+      <td class="v   " data-id="23" title="">16 <small style="color:var(--mut)">/ 8</small></td></tr><tr><td>Box adulto - pacientes aguardando UTI</td>
+      <td class="v   " data-id="24" title="">4</td></tr><tr><td>Box adulto - pacientes há mais de 24 horas aguardando UTI</td>
+      <td class="v   " data-id="25" title="">1</td></tr><tr><td>Box pediatria - total de pacientes</td>
+      <td class="v   " data-id="26" title="">0 <small style="color:var(--mut)">/ 3</small></td></tr><tr><td>Box pediatria - pacientes aguardando UTI</td>
+      <td class="v   " data-id="27" title="">0</td></tr><tr><td>Box pediatria - pacientes há mais de 24 horas aguardando UTI</td>
+      <td class="v   " data-id="28" title="">0</td></tr></tbody></table></div><div class="card"><h3>5 · PACIENTES INTERNADOS</h3><table class="fields"><tbody><tr><td>Clínica 1,2,3,4,HR</td>
+      <td class="v   " data-id="29" title="">141</td></tr><tr><td>Alojamento Conjunto + Clinica Obstétrica</td>
+      <td class="v   " data-id="30" title="">50</td></tr><tr><td>Clínica Pediátrica</td>
+      <td class="v   " data-id="31" title="">25</td></tr><tr><td>UTI Adulto 1 e 2</td>
+      <td class="v   " data-id="32" title="">40</td></tr><tr><td>UTI Pediátrica</td>
+      <td class="v   " data-id="33" title="">7</td></tr><tr><td>UTI Neonatal</td>
+      <td class="v   " data-id="34" title="">13</td></tr><tr><td>UCI Adulto</td>
+      <td class="v   " data-id="35" title="">13</td></tr><tr><td>Isolamento</td>
+      <td class="v   " data-id="36" title="">5</td></tr></tbody></table></div><div class="card"><h3>6 · LEITOS BLOQUEADOS</h3><table class="fields"><tbody><tr><td>Clínica Médica  - leitos bloqueados</td>
+      <td class="v   " data-id="37" title="">0</td></tr><tr><td>Clínica Cirurgica - leitos bloqueados</td>
+      <td class="v   " data-id="38" title="">0</td></tr><tr><td>Clínica Pediátrica - leitos bloqueados</td>
+      <td class="v   " data-id="39" title="">0</td></tr><tr><td>UTI Adulto - leitos bloqueados</td>
+      <td class="v   " data-id="40" title="">0</td></tr><tr><td>UTI Pediátrica - leitos bloqueados</td>
+      <td class="v   " data-id="41" title="">0</td></tr><tr><td>UTI Neonatal - leitos bloqueados</td>
+      <td class="v   " data-id="42" title="">0</td></tr><tr><td>Isolamento - leitos bloqueados</td>
+      <td class="v   " data-id="43" title="">0</td></tr></tbody></table></div><div class="card"><h3>7 · ALTA</h3><table class="fields"><tbody><tr><td>Nº de altas da Clínica Médica previstas para hoje</td>
+      <td class="v   " data-id="44" title="">6</td></tr><tr><td>Nº de pacientes aguardando transferências - SIRESP (total) + Fluxo Municipal</td>
+      <td class="v   " data-id="45" title="">42</td></tr><tr><td>Nº de pacientes aguardando vaga na UTI</td>
+      <td class="v   " data-id="46" title="">0</td></tr><tr><td>Nº de pacientes aguardando vaga - Francisca Júlia</td>
+      <td class="v   " data-id="47" title="">2</td></tr><tr><td>Nº de pacientes aguardando vaga CATE - PIO XII</td>
+      <td class="v   " data-id="48" title="">8</td></tr><tr><td>Nº de vagas negadas por hospitais terceiros</td>
+      <td class="v   " data-id="49" title="">34</td></tr><tr><td>Nº de pacientes aguardando cadeira de hemodialise</td>
+      <td class="v   " data-id="50" title="">8</td></tr><tr><td>Existe equipamento ou serviço crítico indisponível?</td>
+      <td class="v   " data-id="51" title=""><span class="tag ni">Não informado</span></td></tr><tr><td>Equipamento ou serviço afetado</td>
+      <td class="v vazio  " data-id="52" title="">—</td></tr><tr><td>Plano de contingência ativado?</td>
+      <td class="v   " data-id="53" title=""><span class="tag ni">Não se aplica</span></td></tr><tr><td>Previsão de normalização</td>
+      <td class="v vazio  " data-id="54" title="">—</td></tr><tr><td>Descrição breve do problema e providência adotada</td>
+      <td class="v vazio  " data-id="55" title="">—</td></tr><tr><td>Inservíveis para retirada</td>
+      <td class="v   " data-id="56" title=""><span class="tag ni">Não informado</span></td></tr><tr><td>Escala médica disponível no Portal da Transparência</td>
+      <td class="v   " data-id="57" title=""><span class="tag ni">Não informado</span></td></tr><tr><td>Observação final</td>
+      <td class="v vazio  " data-id="58" title="">—</td></tr></tbody></table></div></div><div class="sec"><i>8</i><h2>Evolução no período</h2><em></em></div><div class="card"><div class="dayb"><select id="scampo"><option value="4">Acidente ocupacional com CAT</option><option value="7">Total de atendimentos pediátricos ontem</option><option value="8">Tempo de espera pediátrico ontem (consolidado)</option><option value="9">Total de atendimentos clínicos ontem</option><option value="10" selected="">Tempo de espera médico ontem (consolidado)</option><option value="11">Atendimentos médicos clínicos e pediátricos até o momento</option><option value="12">Quantidade de pacientes aguardando atendimento médico</option><option value="13">Tempo de espera para classificação de risco</option><option value="14">Tempo de espera para atendimento médico (VERDE)</option><option value="17">Pacientes com ideação ou tentativa de suicídio</option><option value="18">Observação adulto - total de pacientes- PS VERDE</option><option value="19">Observação adulto - pacientes aguardando leito de internação</option><option value="20">Observação pediatria - total de pacientes</option><option value="21">Observação pediatria - pacientes aguardando leito de internação</option><option value="22">Isolamento - total de pacientes</option><option value="23">Box adulto - total de pacientes BOX+ UCP</option><option value="24">Box adulto - pacientes aguardando UTI</option><option value="25">Box adulto - pacientes há mais de 24 horas aguardando UTI</option><option value="26">Box pediatria - total de pacientes</option><option value="27">Box pediatria - pacientes aguardando UTI</option><option value="28">Box pediatria - pacientes há mais de 24 horas aguardando UTI</option><option value="29">Clínica 1,2,3,4,HR</option><option value="30">Alojamento Conjunto + Clinica Obstétrica</option><option value="31">Clínica Pediátrica</option><option value="32">UTI Adulto 1 e 2</option><option value="33">UTI Pediátrica</option><option value="34">UTI Neonatal</option><option value="35">UCI Adulto</option><option value="36">Isolamento</option><option value="37">Clínica Médica  - leitos bloqueados</option><option value="38">Clínica Cirurgica - leitos bloqueados</option><option value="39">Clínica Pediátrica - leitos bloqueados</option><option value="40">UTI Adulto - leitos bloqueados</option><option value="41">UTI Pediátrica - leitos bloqueados</option><option value="42">UTI Neonatal - leitos bloqueados</option><option value="43">Isolamento - leitos bloqueados</option><option value="44">Nº de altas da Clínica Médica previstas para hoje</option><option value="45">Nº de pacientes aguardando transferências - SIRESP (total) + Fluxo Municipal</option><option value="46">Nº de pacientes aguardando vaga na UTI</option><option value="47">Nº de pacientes aguardando vaga - Francisca Júlia</option><option value="48">Nº de pacientes aguardando vaga CATE - PIO XII</option><option value="49">Nº de vagas negadas por hospitais terceiros</option><option value="50">Nº de pacientes aguardando cadeira de hemodialise</option></select></div>
+      <div id="graf"><svg viewBox="0 0 900 220" width="100%" role="img" aria-label="Evolução do campo selecionado">
+    <line x1="36" x2="892" y1="196" y2="196" stroke="#dfe5e9"></line>
+    <text x="2" y="30">98</text><text x="2" y="200">0</text>
+    <polyline points="36,123.14285714285715 65.37931034482759,121.40816326530613 94.75862068965517,135.28571428571428 124.13793103448276,111 153.51724137931035,53.755102040816325 182.89655172413794,105.79591836734693 212.27586206896552,168.24489795918367 241.6551724137931,117.93877551020408 271.0344827586207,105.79591836734693 300.41379310344826,130.0816326530612 329.7931034482759,76.3061224489796 359.17241379310343,128.3469387755102 388.55172413793105,78.04081632653062 417.9310344827586,100.59183673469389 447.3103448275862,79.77551020408164 476.6896551724138,72.83673469387755 506.0689655172414,154.3673469387755 535.448275862069,161.30612244897958 564.8275862068965,46.81632653061226 594.2068965517242,64.16326530612244 623.5862068965517,76.3061224489796 652.9655172413793,100.59183673469389 682.3448275862069,111 711.7241379310345,135.28571428571428 741.1034482758621,26 770.4827586206897,119.6734693877551 799.8620689655172,107.53061224489795 829.2413793103449,107.53061224489795 858.6206896551724,58.9591836734694 888,58.9591836734694" fill="none" stroke="#12506f" stroke-width="2.4"></polyline><circle cx="36" cy="123.14285714285715" r="3" fill="#12506f"><title>28/10/2026: 42,0</title></circle><circle cx="65.37931034482759" cy="121.40816326530613" r="3" fill="#12506f"><title>29/10/2026: 43,0</title></circle><circle cx="94.75862068965517" cy="135.28571428571428" r="3" fill="#12506f"><title>30/10/2026: 35,0</title></circle><circle cx="124.13793103448276" cy="111" r="3" fill="#12506f"><title>31/10/2026: 49,0</title></circle><circle cx="153.51724137931035" cy="53.755102040816325" r="3" fill="#12506f"><title>01/11/2026: 82,0</title></circle><circle cx="182.89655172413794" cy="105.79591836734693" r="3" fill="#12506f"><title>02/11/2026: 52,0</title></circle><circle cx="212.27586206896552" cy="168.24489795918367" r="3" fill="#12506f"><title>03/11/2026: 16,0</title></circle><circle cx="241.6551724137931" cy="117.93877551020408" r="3" fill="#12506f"><title>04/11/2026: 45,0</title></circle><circle cx="271.0344827586207" cy="105.79591836734693" r="3" fill="#12506f"><title>05/11/2026: 52,0</title></circle><circle cx="300.41379310344826" cy="130.0816326530612" r="3" fill="#12506f"><title>06/11/2026: 38,0</title></circle><circle cx="329.7931034482759" cy="76.3061224489796" r="3" fill="#12506f"><title>07/11/2026: 69,0</title></circle><circle cx="359.17241379310343" cy="128.3469387755102" r="3" fill="#12506f"><title>08/11/2026: 39,0</title></circle><circle cx="388.55172413793105" cy="78.04081632653062" r="3" fill="#12506f"><title>09/11/2026: 68,0</title></circle><circle cx="417.9310344827586" cy="100.59183673469389" r="3" fill="#12506f"><title>10/11/2026: 55,0</title></circle><circle cx="447.3103448275862" cy="79.77551020408164" r="3" fill="#12506f"><title>11/11/2026: 67,0</title></circle><circle cx="476.6896551724138" cy="72.83673469387755" r="3" fill="#12506f"><title>12/11/2026: 71,0</title></circle><circle cx="506.0689655172414" cy="154.3673469387755" r="3" fill="#12506f"><title>13/11/2026: 24,0</title></circle><circle cx="535.448275862069" cy="161.30612244897958" r="3" fill="#12506f"><title>14/11/2026: 20,0</title></circle><circle cx="564.8275862068965" cy="46.81632653061226" r="3" fill="#12506f"><title>15/11/2026: 86,0</title></circle><circle cx="594.2068965517242" cy="64.16326530612244" r="3" fill="#12506f"><title>16/11/2026: 76,0</title></circle><circle cx="623.5862068965517" cy="76.3061224489796" r="3" fill="#12506f"><title>17/11/2026: 69,0</title></circle><circle cx="652.9655172413793" cy="100.59183673469389" r="3" fill="#12506f"><title>18/11/2026: 55,0</title></circle><circle cx="682.3448275862069" cy="111" r="3" fill="#12506f"><title>19/11/2026: 49,0</title></circle><circle cx="711.7241379310345" cy="135.28571428571428" r="3" fill="#12506f"><title>20/11/2026: 35,0</title></circle><circle cx="741.1034482758621" cy="26" r="3" fill="#12506f"><title>21/11/2026: 98,0</title></circle><circle cx="770.4827586206897" cy="119.6734693877551" r="3" fill="#12506f"><title>22/11/2026: 44,0</title></circle><circle cx="799.8620689655172" cy="107.53061224489795" r="3" fill="#12506f"><title>23/11/2026: 51,0</title></circle><circle cx="829.2413793103449" cy="107.53061224489795" r="3" fill="#12506f"><title>24/11/2026: 51,0</title></circle><circle cx="858.6206896551724" cy="58.9591836734694" r="3" fill="#12506f"><title>25/11/2026: 79,0</title></circle><circle cx="888" cy="58.9591836734694" r="3" fill="#12506f"><title>26/11/2026: 79,0</title></circle>
+    <text x="36" y="215">28/10/2026</text>
+    <text x="840" y="215">26/11/2026</text></svg></div></div><p class="foot">Dados do banco de dados · registro diário das 10h às 11h.</p></main>
+<div id="toast" role="status"></div>
+
+<!-- Código do site: js/main.js (início), visoes.js (telas), edicao.js, grafico.js, util.js -->
+<script type="module" src="./Round Diário · DGHE São José dos Campos_files/main.js.download"></script>
+
+
+</body></html>
